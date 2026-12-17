@@ -3,29 +3,33 @@
 Fedora [Copr](https://copr.fedorainfracloud.org) RPM spec files and shared
 `make_srpm` builder for `smartcard-go` CLI tools.
 
+Each package lives in its own directory under `packages/<name>/` (along with
+any extra source files such as systemd units) so Copr's GitHub webhook only
+rebuilds the package whose directory changed.
+
 ## Packages
 
-- [`specs/age-plugin-piv.spec`](specs/age-plugin-piv.spec) — `age-plugin-piv`
-- [`specs/pcsc.spec`](specs/pcsc.spec) — `pcsc`
-- [`specs/piv.spec`](specs/piv.spec) — `piv`
-- [`specs/piv-pki.spec`](specs/piv-pki.spec) — `piv-pki`
-- [`specs/piv-ssh-agent.spec`](specs/piv-ssh-agent.spec) — `piv-ssh-agent`
+- [`packages/age-plugin-piv/`](packages/age-plugin-piv/) — `age-plugin-piv`
+- [`packages/pcsc/`](packages/pcsc/) — `pcsc`
+- [`packages/piv/`](packages/piv/) — `piv`
+- [`packages/piv-pki/`](packages/piv-pki/) — `piv-pki`
+- [`packages/piv-ssh-agent/`](packages/piv-ssh-agent/) — `piv-ssh-agent` (includes systemd user `.socket` and `.service` units)
 
 ## How it works
 
 Each `.spec` pins an upstream release `Version:`. When Copr builds a package,
-it runs:
+it runs from `packages/<name>/`:
 
 ```sh
-make -f .copr/Makefile srpm outdir="<outdir>" spec="<repo>/specs/<name>.spec"
+make -f <repo>/.copr/Makefile srpm outdir="<outdir>" spec="<repo>/packages/<name>/<name>.spec"
 ```
 
 The Makefile clones the matching `v<Version>` tag from upstream, runs
-`go mod vendor` so the RPM build stays completely offline, and emits a
-self-contained `.src.rpm`.
+`go mod vendor` so the RPM build stays completely offline, copies any sibling
+files from `packages/<name>/`, and emits a self-contained `.src.rpm`.
 
 [Renovate](.github/renovate.json) tracks upstream GitHub releases and opens PRs
-to bump `Version:` in `specs/*.spec`.
+to bump `Version:` in `packages/<name>/<name>.spec`.
 
 ## Copr setup
 
@@ -35,7 +39,8 @@ to bump `Version:` in `specs/*.spec`.
 2. For each package, go to **Packages → New Package → SCM**:
    - **Clone URL:** `https://github.com/smartcard-go/copr`
    - **Committish:** `main`
-   - **Spec File:** `specs/<name>.spec`
+   - **Subdirectory:** `packages/<name>` *(required so webhooks only rebuild this package)*
+   - **Spec File:** `<name>.spec`
    - **SRPM Build Method:** `make_srpm`
    - Enable **Auto-rebuild** for webhook-triggered builds.
 3. Under **Settings → Integrations**, copy the GitHub webhook URL into this
@@ -51,10 +56,10 @@ sudo dnf install piv pcsc piv-pki piv-ssh-agent age-plugin-piv
 ## Local test
 
 ```sh
-docker run --rm -v "$PWD:/src:ro" -v /tmp/copr-out:/out -w /src fedora:45 \
+docker run --rm -v "$PWD:/src:ro" -v /tmp/copr-out:/out -w /src/packages/piv-ssh-agent fedora:45 \
   bash -euo pipefail -c '
-    dnf -y --setopt=install_weak_deps=False install make
-    make -f /src/.copr/Makefile srpm outdir=/out spec=/src/specs/piv.spec
-    GOPROXY=off rpmbuild --rebuild --define "_rpmdir /out/rpms" /out/piv-*.src.rpm
+    dnf -y --setopt=install_weak_deps=False install make systemd-rpm-macros
+    make -f /src/.copr/Makefile srpm outdir=/out spec=/src/packages/piv-ssh-agent/piv-ssh-agent.spec
+    GOPROXY=off rpmbuild --rebuild --define "_rpmdir /out/rpms" /out/piv-ssh-agent-*.src.rpm
   '
 ```

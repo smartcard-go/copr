@@ -4,7 +4,7 @@
   "customManagers": [
     {
       "customType": "regex",
-      "managerFilePatterns": ["/^specs/.*\\.spec$/"],
+      "managerFilePatterns": ["/^packages/[^/]+/.*\\.spec$/"],
       "matchStrings": [
         "# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)\\nVersion:\\s+(?<currentValue>\\S+)"
       ],
