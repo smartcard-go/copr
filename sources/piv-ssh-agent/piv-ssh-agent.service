@@ -1,0 +1,10 @@
+[Unit]
+Description=SSH agent for PIV cards
+Requires=piv-ssh-agent.socket
+After=piv-ssh-agent.socket
+
+[Service]
+ExecStart=/usr/bin/piv-ssh-agent
+
+[Install]
+WantedBy=default.target

@@ -8,8 +8,11 @@ Summary:        An SSH agent for the keys on PIV cards
 License:        MIT
 URL:            https://github.com/smartcard-go/piv-ssh-agent
 Source0:        %{name}-%{version}.tar.gz
+Source1:        %{name}.service
+Source2:        %{name}.socket
 
 BuildRequires:  golang >= 1.27
+BuildRequires:  systemd-rpm-macros
 Requires:       pcsc-lite-libs
 Recommends:     pcsc-lite
 Recommends:     openssh-askpass
@@ -29,14 +32,24 @@ go build -mod=vendor -trimpath -buildvcs=false -ldflags="-s -w" -o %{name} ./cmd
 
 %install
 install -Dpm 0755 %{name} %{buildroot}%{_bindir}/%{name}
+install -Dpm 0644 %{SOURCE1} %{buildroot}%{_userunitdir}/%{name}.service
+install -Dpm 0644 %{SOURCE2} %{buildroot}%{_userunitdir}/%{name}.socket
 
 %check
 %{buildroot}%{_bindir}/%{name} --version
+
+%post
+%systemd_user_post %{name}.socket %{name}.service
+
+%preun
+%systemd_user_preun %{name}.socket %{name}.service
 
 %files
 %license LICENSE
 %doc README.md
 %{_bindir}/%{name}
+%{_userunitdir}/%{name}.service
+%{_userunitdir}/%{name}.socket
 
 %changelog
 * Thu Dec 17 2026 Christopher Lillthors <2980023+christopherL91@users.noreply.github.com> - 0.1.0-1

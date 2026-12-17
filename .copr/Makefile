@@ -23,6 +23,10 @@ srpm:
 	rm -rf "$$srcdir/.git"; \
 	(cd "$$srcdir" && GOTOOLCHAIN=auto go mod vendor); \
 	tar -C "$$stage" -czf "$$stage/SOURCES/$$name-$$version.tar.gz" "$$name-$$version"; \
+	repodir="$$(dirname "$$(dirname "$$(realpath "$(spec)")")")"; \
+	if [ -d "$$repodir/sources/$$name" ]; then \
+		cp -a "$$repodir/sources/$$name/." "$$stage/SOURCES/"; \
+	fi; \
 	cp "$(spec)" "$$stage/SPECS/$$name.spec"; \
 	rpmbuild -bs \
 		--define "_topdir $$stage" \
