@@ -9,11 +9,18 @@ rebuilds the package whose directory changed.
 
 ## Packages
 
+- [`packages/age-plugin-fido2/`](packages/age-plugin-fido2/) — `age-plugin-fido2`
 - [`packages/age-plugin-piv/`](packages/age-plugin-piv/) — `age-plugin-piv`
+- [`packages/epost/`](packages/epost/) — `epost`
+- [`packages/fido2/`](packages/fido2/) — `fido2`
+- [`packages/openpgp/`](packages/openpgp/) — `openpgp`
 - [`packages/pcsc/`](packages/pcsc/) — `pcsc`
+- [`packages/pdf/`](packages/pdf/) — `pdf`
 - [`packages/piv/`](packages/piv/) — `piv`
+- [`packages/piv-gitsign/`](packages/piv-gitsign/) — `piv-gitsign`
 - [`packages/piv-pki/`](packages/piv-pki/) — `piv-pki`
 - [`packages/piv-ssh-agent/`](packages/piv-ssh-agent/) — `piv-ssh-agent` (includes systemd user `.socket` and `.service` units)
+- [`packages/vpcd/`](packages/vpcd/) — `vpcd`
 
 ## How it works
 
