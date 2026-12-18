@@ -3,7 +3,7 @@
 Name:           piv-lock
 # renovate: datasource=github-releases depName=smartcard-go/piv-lock
 Version:        0.1.0
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Lock your desktop session when a PIV smartcard is removed
 License:        MIT
 URL:            https://github.com/smartcard-go/piv-lock
@@ -41,6 +41,9 @@ install -Dpm 0644 %{SOURCE1} %{buildroot}%{_userunitdir}/%{name}.service
 
 %preun
 %systemd_user_preun %{name}.service
+
+%postun
+%systemd_user_postun_with_restart %{name}.service
 
 %files
 %license LICENSE

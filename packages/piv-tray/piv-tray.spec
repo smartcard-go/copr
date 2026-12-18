@@ -3,7 +3,7 @@
 Name:           piv-tray
 # renovate: datasource=github-releases depName=smartcard-go/piv-tray
 Version:        0.1.0
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Native MyGo system tray companion for PIV smartcards
 License:        MIT
 URL:            https://github.com/smartcard-go/piv-tray
@@ -42,6 +42,9 @@ install -Dpm 0644 %{SOURCE1} %{buildroot}%{_userunitdir}/%{name}.service
 
 %preun
 %systemd_user_preun %{name}.service
+
+%postun
+%systemd_user_postun_with_restart %{name}.service
 
 %files
 %license LICENSE

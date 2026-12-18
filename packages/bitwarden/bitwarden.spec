@@ -3,7 +3,7 @@
 Name:           bitwarden
 # renovate: datasource=github-releases depName=smartcard-go/bitwarden
 Version:        0.1.0
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Pure-Go Bitwarden vault daemon and CLI client
 License:        MIT
 URL:            https://github.com/smartcard-go/bitwarden
@@ -53,6 +53,9 @@ install -d %{buildroot}%{_datadir}/bash-completion/completions \
 
 %preun
 %systemd_user_preun bitwarden-server.service
+
+%postun
+%systemd_user_postun_with_restart bitwarden-server.service
 
 %files
 %license LICENSE
