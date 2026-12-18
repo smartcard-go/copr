@@ -24,6 +24,7 @@ rebuilds the package whose directory changed.
 - [`packages/piv-lock/`](packages/piv-lock/) — `piv-lock` (includes systemd user `.service` unit)
 - [`packages/piv-pki/`](packages/piv-pki/) — `piv-pki`
 - [`packages/piv-ssh-agent/`](packages/piv-ssh-agent/) — `piv-ssh-agent` (includes systemd user `.socket` and `.service` units)
+- [`packages/piv-tray/`](packages/piv-tray/) — `piv-tray` (native MyGo system tray, includes systemd user `.service` unit)
 - [`packages/piv-tui/`](packages/piv-tui/) — `piv-tui`
 - [`packages/piv-vault/`](packages/piv-vault/) — `piv-vault`
 - [`packages/smartcard-askpass/`](packages/smartcard-askpass/) — `smartcard-askpass` (native MyGo GUI askpass)
