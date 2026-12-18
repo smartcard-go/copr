@@ -11,6 +11,7 @@ rebuilds the package whose directory changed.
 
 - [`packages/age-plugin-fido2/`](packages/age-plugin-fido2/) — `age-plugin-fido2`
 - [`packages/age-plugin-piv/`](packages/age-plugin-piv/) — `age-plugin-piv`
+- [`packages/bitwarden/`](packages/bitwarden/) — `bitwarden` (`bitwarden-server`, `bitwarden-client`, systemd user unit)
 - [`packages/epost/`](packages/epost/) — `epost`
 - [`packages/fido2/`](packages/fido2/) — `fido2`
 - [`packages/openpgp/`](packages/openpgp/) — `openpgp`
