@@ -2,7 +2,7 @@
 
 Name:           piv-gitsign
 # renovate: datasource=github-releases depName=smartcard-go/piv-gitsign
-Version:        0.1.0
+Version:        0.1.1
 Release:        1%{?dist}
 Summary:        Sign Git commits and tags (gpg.format = x509) with any PIV smartcard
 License:        MIT
