@@ -3,7 +3,7 @@
 Name:           piv-ssh-agent
 # renovate: datasource=github-releases depName=smartcard-go/piv-ssh-agent
 Version:        0.1.2
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        An SSH agent for the keys on PIV cards
 License:        MIT
 URL:            https://github.com/smartcard-go/piv-ssh-agent
