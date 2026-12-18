@@ -5,6 +5,7 @@ After=piv-ssh-agent.socket
 
 [Service]
 ExecStart=/usr/bin/piv-ssh-agent
+ExecReload=/bin/kill -HUP $MAINPID
 
 [Install]
 WantedBy=default.target
