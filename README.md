@@ -14,6 +14,7 @@ rebuilds the package whose directory changed.
 - [`packages/bitwarden/`](packages/bitwarden/) — `bitwarden` (`bitwarden-server`, `bitwarden-client`, systemd user unit)
 - [`packages/epost/`](packages/epost/) — `epost`
 - [`packages/fido2/`](packages/fido2/) — `fido2`
+- [`packages/icao9303/`](packages/icao9303/) — `icao9303`
 - [`packages/openpgp/`](packages/openpgp/) — `openpgp`
 - [`packages/pcsc/`](packages/pcsc/) — `pcsc`
 - [`packages/pdf/`](packages/pdf/) — `pdf`
