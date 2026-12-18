@@ -21,6 +21,7 @@ rebuilds the package whose directory changed.
 - [`packages/pdf/`](packages/pdf/) — `pdf`
 - [`packages/piv/`](packages/piv/) — `piv`
 - [`packages/piv-gitsign/`](packages/piv-gitsign/) — `piv-gitsign`
+- [`packages/piv-lock/`](packages/piv-lock/) — `piv-lock` (includes systemd user `.service` unit)
 - [`packages/piv-pki/`](packages/piv-pki/) — `piv-pki`
 - [`packages/piv-ssh-agent/`](packages/piv-ssh-agent/) — `piv-ssh-agent` (includes systemd user `.socket` and `.service` units)
 - [`packages/piv-tui/`](packages/piv-tui/) — `piv-tui`
