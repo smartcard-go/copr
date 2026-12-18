@@ -2,7 +2,7 @@
 
 Name:           emv
 # renovate: datasource=github-releases depName=smartcard-go/emv
-Version:        0.1.0
+Version:        0.1.1
 Release:        1%{?dist}
 Summary:        Pure-Go read-only EMV payment card inspector
 License:        MIT

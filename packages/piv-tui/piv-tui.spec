@@ -2,7 +2,7 @@
 
 Name:           piv-tui
 # renovate: datasource=github-releases depName=smartcard-go/piv-tui
-Version:        0.1.0
+Version:        0.1.1
 Release:        1%{?dist}
 Summary:        Interactive Bubble Tea PIV smartcard dashboard
 License:        MIT

@@ -25,6 +25,7 @@ rebuilds the package whose directory changed.
 - [`packages/piv-ssh-agent/`](packages/piv-ssh-agent/) — `piv-ssh-agent` (includes systemd user `.socket` and `.service` units)
 - [`packages/piv-tui/`](packages/piv-tui/) — `piv-tui`
 - [`packages/piv-vault/`](packages/piv-vault/) — `piv-vault`
+- [`packages/smartcard-askpass/`](packages/smartcard-askpass/) — `smartcard-askpass` (native MyGo GUI askpass)
 - [`packages/vpcd/`](packages/vpcd/) — `vpcd`
 
 ## How it works

@@ -2,7 +2,7 @@
 
 Name:           piv-vault
 # renovate: datasource=github-releases depName=smartcard-go/piv-vault
-Version:        0.1.0
+Version:        0.1.2
 Release:        1%{?dist}
 Summary:        Hardware-backed Ansible Vault and .env secret unlocker using PIV smartcards
 License:        MIT
