@@ -12,6 +12,7 @@ rebuilds the package whose directory changed.
 - [`packages/age-plugin-fido2/`](packages/age-plugin-fido2/) — `age-plugin-fido2`
 - [`packages/age-plugin-piv/`](packages/age-plugin-piv/) — `age-plugin-piv`
 - [`packages/bitwarden/`](packages/bitwarden/) — `bitwarden` (`bitwarden-server`, `bitwarden-client`, systemd user unit)
+- [`packages/emv/`](packages/emv/) — `emv`
 - [`packages/epost/`](packages/epost/) — `epost`
 - [`packages/fido2/`](packages/fido2/) — `fido2`
 - [`packages/icao9303/`](packages/icao9303/) — `icao9303`
@@ -22,6 +23,8 @@ rebuilds the package whose directory changed.
 - [`packages/piv-gitsign/`](packages/piv-gitsign/) — `piv-gitsign`
 - [`packages/piv-pki/`](packages/piv-pki/) — `piv-pki`
 - [`packages/piv-ssh-agent/`](packages/piv-ssh-agent/) — `piv-ssh-agent` (includes systemd user `.socket` and `.service` units)
+- [`packages/piv-tui/`](packages/piv-tui/) — `piv-tui`
+- [`packages/piv-vault/`](packages/piv-vault/) — `piv-vault`
 - [`packages/vpcd/`](packages/vpcd/) — `vpcd`
 
 ## How it works
