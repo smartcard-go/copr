@@ -2,7 +2,7 @@
 
 Name:           piv-pki
 # renovate: datasource=github-releases depName=smartcard-go/piv-pki
-Version:        0.6.1
+Version:        0.7.0
 Release:        1%{?dist}
 Summary:        A personal/homelab public key infrastructure for PIV cards
 License:        MIT
